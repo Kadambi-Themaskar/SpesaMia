@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 
+// English Typing -> Hindi Me Badlo - Automatic
 const romanToHindi = (text) => {
   if (!text) return "";
   let t = text.toLowerCase();
@@ -78,369 +79,15 @@ const romanToHindi = (text) => {
   return result;
 };
 
-// 28 STATE + 8 UT = 36 - PURA INDIA + HAR STATE KE CITIES A-Z
-const STATES_CITIES = {
-  "Andhra Pradesh": [
-    "Anantapur",
-    "Chittoor",
-    "Eluru",
-    "Guntur",
-    "Kadapa",
-    "Kakinada",
-    "Kurnool",
-    "Machilipatnam",
-    "Nellore",
-    "Ongole",
-    "Rajahmundry",
-    "Srikakulam",
-    "Tirupati",
-    "Vijayawada",
-    "Visakhapatnam",
-    "Vizianagaram",
-  ],
-  "Arunachal Pradesh": [
-    "Along",
-    "Bomdila",
-    "Itanagar",
-    "Naharlagun",
-    "Pasighat",
-    "Tawang",
-    "Tezu",
-    "Ziro",
-  ],
-  Assam: [
-    "Barpeta",
-    "Bongaigaon",
-    "Dhubri",
-    "Dibrugarh",
-    "Dispur",
-    "Guwahati",
-    "Jorhat",
-    "Nagaon",
-    "Nalbari",
-    "Silchar",
-    "Tezpur",
-    "Tinsukia",
-  ],
-  Bihar: [
-    "Ara",
-    "Begusarai",
-    "Bhagalpur",
-    "Bihar Sharif",
-    "Chhapra",
-    "Darbhanga",
-    "Gaya",
-    "Hajipur",
-    "Katihar",
-    "Motihari",
-    "Muzaffarpur",
-    "Patna",
-    "Purnia",
-    "Sasaram",
-    "Siwan",
-  ],
-  Chhattisgarh: [
-    "Bhilai",
-    "Bilaspur",
-    "Dhamtari",
-    "Durg",
-    "Jagdalpur",
-    "Korba",
-    "Raigarh",
-    "Raipur",
-    "Rajnandgaon",
-  ],
-  Goa: [
-    "Bicholim",
-    "Canacona",
-    "Madgaon",
-    "Mapusa",
-    "Panaji",
-    "Ponda",
-    "Quepem",
-    "Vasco da Gama",
-  ],
-  Gujarat: [
-    "Ahmedabad",
-    "Amreli",
-    "Anand",
-    "Bharuch",
-    "Bhavnagar",
-    "Gandhinagar",
-    "Jamnagar",
-    "Junagadh",
-    "Mehsana",
-    "Morbi",
-    "Nadiad",
-    "Navsari",
-    "Porbandar",
-    "Rajkot",
-    "Surat",
-    "Vadodara",
-    "Valsad",
-  ],
-  Haryana: [
-    "Ambala",
-    "Bhiwani",
-    "Faridabad",
-    "Gurugram",
-    "Hisar",
-    "Jind",
-    "Kaithal",
-    "Karnal",
-    "Kurukshetra",
-    "Panipat",
-    "Rohtak",
-    "Sirsa",
-    "Sonipat",
-    "Yamunanagar",
-  ],
-  "Himachal Pradesh": [
-    "Bilaspur",
-    "Chamba",
-    "Dharamshala",
-    "Hamirpur",
-    "Kangra",
-    "Kullu",
-    "Mandi",
-    "Shimla",
-    "Solan",
-    "Una",
-  ],
-  Jharkhand: [
-    "Bokaro",
-    "Chaibasa",
-    "Deoghar",
-    "Dhanbad",
-    "Dumka",
-    "Giridih",
-    "Hazaribagh",
-    "Jamshedpur",
-    "Ranchi",
-  ],
-  Karnataka: [
-    "Ballari",
-    "Belagavi",
-    "Bengaluru",
-    "Bidar",
-    "Chikkamagaluru",
-    "Davanagere",
-    "Hubballi",
-    "Kalaburagi",
-    "Mangalore",
-    "Mysuru",
-    "Raichur",
-    "Shivamogga",
-    "Tumakuru",
-    "Udupi",
-  ],
-  Kerala: [
-    "Alappuzha",
-    "Ernakulam",
-    "Idukki",
-    "Kannur",
-    "Kasaragod",
-    "Kochi",
-    "Kollam",
-    "Kottayam",
-    "Kozhikode",
-    "Malappuram",
-    "Palakkad",
-    "Thiruvananthapuram",
-    "Thrissur",
-    "Wayanad",
-  ],
-  "Madhya Pradesh": [
-    "Bhopal",
-    "Burhanpur",
-    "Chhindwara",
-    "Dewas",
-    "Gwalior",
-    "Indore",
-    "Jabalpur",
-    "Khandwa",
-    "Ratlam",
-    "Rewa",
-    "Sagar",
-    "Satna",
-    "Ujjain",
-    "Vidisha",
-  ],
-  Maharashtra: [
-    "Ahmednagar",
-    "Akola",
-    "Amravati",
-    "Aurangabad",
-    "Baramati",
-    "Beed",
-    "Bhandara",
-    "Chandrapur",
-    "Dhule",
-    "Gondia",
-    "Jalgaon",
-    "Kolhapur",
-    "Latur",
-    "Mumbai",
-    "Nagpur",
-    "Nanded",
-    "Nashik",
-    "Osmanabad",
-    "Pune",
-    "Ratnagiri",
-    "Satara",
-    "Solapur",
-    "Thane",
-    "Wardha",
-    "Yavatmal",
-  ],
-  Manipur: [
-    "Bishnupur",
-    "Churachandpur",
-    "Imphal",
-    "Kakching",
-    "Thoubal",
-    "Ukhrul",
-  ],
-  Meghalaya: ["Cherrapunji", "Jowai", "Nongpoh", "Shillong", "Tura"],
-  Mizoram: ["Aizawl", "Champhai", "Kolasib", "Lunglei", "Saiha"],
-  Nagaland: [
-    "Chumoukedima",
-    "Dimapur",
-    "Kohima",
-    "Mokokchung",
-    "Mon",
-    "Tuensang",
-    "Wokha",
-  ],
-  Odisha: [
-    "Balasore",
-    "Berhampur",
-    "Bhubaneswar",
-    "Cuttack",
-    "Jeypore",
-    "Puri",
-    "Rourkela",
-    "Sambalpur",
-  ],
-  Punjab: [
-    "Amritsar",
-    "Bathinda",
-    "Ferozepur",
-    "Hoshiarpur",
-    "Jalandhar",
-    "Ludhiana",
-    "Moga",
-    "Mohali",
-    "Pathankot",
-    "Patiala",
-  ],
-  Rajasthan: [
-    "Ajmer",
-    "Alwar",
-    "Bikaner",
-    "Chittorgarh",
-    "Jaipur",
-    "Jodhpur",
-    "Kota",
-    "Nagaur",
-    "Sikar",
-    "Udaipur",
-  ],
-  Sikkim: ["Gangtok", "Gyalshing", "Mangan", "Namchi"],
-  "Tamil Nadu": [
-    "Chennai",
-    "Coimbatore",
-    "Cuddalore",
-    "Erode",
-    "Madurai",
-    "Nagercoil",
-    "Salem",
-    "Thanjavur",
-    "Tiruchirappalli",
-    "Tirunelveli",
-    "Tiruppur",
-    "Vellore",
-  ],
-  Telangana: [
-    "Adilabad",
-    "Hyderabad",
-    "Karimnagar",
-    "Khammam",
-    "Mahabubnagar",
-    "Medak",
-    "Nalgonda",
-    "Nizamabad",
-    "Warangal",
-  ],
-  Tripura: [
-    "Agartala",
-    "Ambassa",
-    "Belonia",
-    "Dharmanagar",
-    "Kailasahar",
-    "Udaipur",
-  ],
-  "Uttar Pradesh": [
-    "Agra",
-    "Aligarh",
-    "Ayodhya",
-    "Bareilly",
-    "Ghaziabad",
-    "Gorakhpur",
-    "Jhansi",
-    "Kanpur",
-    "Lucknow",
-    "Mathura",
-    "Meerut",
-    "Moradabad",
-    "Noida",
-    "Prayagraj",
-    "Varanasi",
-  ],
-  Uttarakhand: [
-    "Almora",
-    "Dehradun",
-    "Haridwar",
-    "Haldwani",
-    "Nainital",
-    "Rishikesh",
-    "Roorkee",
-    "Rudrapur",
-  ],
-  "West Bengal": [
-    "Asansol",
-    "Bardhaman",
-    "Durgapur",
-    "Hooghly",
-    "Howrah",
-    "Kolkata",
-    "Malda",
-    "Siliguri",
-  ],
-  "Andaman and Nicobar Islands": ["Port Blair", "Car Nicobar", "Mayabunder"],
-  Chandigarh: ["Chandigarh"],
-  "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Diu", "Silvassa"],
-  Delhi: [
-    "Central Delhi",
-    "East Delhi",
-    "New Delhi",
-    "North Delhi",
-    "South Delhi",
-    "West Delhi",
-  ],
-  "Jammu and Kashmir": [
-    "Anantnag",
-    "Baramulla",
-    "Jammu",
-    "Kathua",
-    "Srinagar",
-    "Udhampur",
-  ],
-  Ladakh: ["Kargil", "Leh"],
-  Lakshadweep: ["Kavaratti", "Minicoy"],
-  Puducherry: ["Karaikal", "Mahe", "Puducherry", "Yanam"],
-};
-const STATE_LIST = Object.keys(STATES_CITIES);
+const CONTACTS = [
+  { name: "Mummy", phone: "98765 43210", emoji: "👩" },
+  { name: "Papa", phone: "98765 43211", emoji: "👨" },
+  { name: "Didi", phone: "98765 43212", emoji: "👧" },
+  { name: "Bhai", phone: "98765 43213", emoji: "👦" },
+  { name: "Kaki", phone: "98765 43214", emoji: "👩‍🦰" },
+  { name: "Mausi", phone: "98765 43215", emoji: "👩‍🦳" },
+  { name: "Friend Priya", phone: "98765 43216", emoji: "👭" },
+];
 
 const CHANDRAPUR_RATES = {
   Doodh: 58.5,
@@ -478,7 +125,6 @@ const LANG_TEXT = {
     name: "तुम्हारा नाम",
     phone: "फोन नंबर",
     pass: "पासवर्ड",
-    familyCode: "फैमिली कोड - अगर है तो",
     loginBtn: "लॉगिन करो ✅",
     signupBtn: "साइनअप करो ✅",
     newUser: "नए हो?",
@@ -488,17 +134,6 @@ const LANG_TEXT = {
     total: "टोटल खर्चा",
     list: "आज की लिस्ट",
     shareBtn: "शेयर करो",
-    itemPlaceholder: "Jaise: Doodh, Gas Cylinder...",
-    pricePlaceholder: "💰 Price khud likho - Jaise 1100",
-    boughtLabel: "📅 Kab Kharida?",
-    searchPlaceholder: "🔍 Contact dhoondo...",
-    manualTitle: "➕ Apne Se Number Add Karo",
-    manualNote:
-      "Kisi ka bhi contact apne aap nahi liya jayega. Jisko add karna hai, uska naam-number khud likho.",
-    manualName: "Naam - Jaise Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Family Me Add Karo",
-    manualEmpty: "Abhi koi nahi hai. Neeche se apne se add karo 👇",
   },
   mr: {
     app: "SpesaMia",
@@ -508,7 +143,6 @@ const LANG_TEXT = {
     name: "तुमचं नाव",
     phone: "फोन नंबर",
     pass: "पासवर्ड",
-    familyCode: "फॅमिली कोड - असेल तर",
     loginBtn: "लॉगिन करा ✅",
     signupBtn: "साइनअप करा ✅",
     newUser: "नवीन आहात?",
@@ -518,27 +152,15 @@ const LANG_TEXT = {
     total: "एकूण खर्च",
     list: "आजची यादी",
     shareBtn: "शेअर करा",
-    itemPlaceholder: "उदा: दूध, गॅस सिलेंडर...",
-    pricePlaceholder: "💰 किंमत स्वतः लिहा - उदा 1100",
-    boughtLabel: "📅 कधी घेतलं?",
-    searchPlaceholder: "🔍 संपर्क शोधा...",
-    manualTitle: "➕ स्वतःहून नंबर जोडा",
-    manualNote:
-      "कोणाचाही संपर्क आपोआप घेतला जाणार नाही. ज्याला जोडायचे आहे त्याचे नाव-नंबर स्वतः लिहा.",
-    manualName: "नाव - जसे आई",
-    manualPhone: "10 अंकी मोबाईल नंबर",
-    manualBtn: "✅ फॅमिलीत जोडा",
-    manualEmpty: "अजून कोणी नाही. खालून स्वतःहून जोडा 👇",
   },
   en: {
     app: "SpesaMia",
-    sub: "Home Grocery List",
+    sub: "Ghar Ki List",
     welcomeBack: "Welcome Back",
     signupTitle: "Create New Account",
     name: "Your Name",
     phone: "Phone Number",
     pass: "Password",
-    familyCode: "Family Code - If you have",
     loginBtn: "Login ✅",
     signupBtn: "Signup ✅",
     newUser: "New here?",
@@ -548,597 +170,6 @@ const LANG_TEXT = {
     total: "Total Expense",
     list: "Today List",
     shareBtn: "Share",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote:
-      "No contact will be taken automatically. Only add whom you want, by typing name & number yourself.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  bn: {
-    app: "SpesaMia",
-    sub: "ঘরের তালিকা",
-    welcomeBack: "ফিরে আসুন",
-    signupTitle: "নতুন অ্যাকাউন্ট বানান",
-    name: "তোমার নাম",
-    phone: "ফোন নম্বর",
-    pass: "পাসওয়ার্ড",
-    familyCode: "ফ্যামিলি কোড - থাকলে",
-    loginBtn: "লগইন করো ✅",
-    signupBtn: "সাইনআপ করো ✅",
-    newUser: "নতুন?",
-    oldUser: "আগে থেকে অ্যাকাউন্ট আছে?",
-    add: "নতুন জিনিস যোগ করো",
-    addBtn: "তালিকায় যোগ করো ✅",
-    total: "মোট খরচ",
-    list: "আজকের তালিকা",
-    shareBtn: "শেয়ার করো",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  te: {
-    app: "SpesaMia",
-    sub: "ఇంటి జాబితా",
-    welcomeBack: "తిరిగి రండి",
-    signupTitle: "కొత్త ఖాతా సృష్టించండి",
-    name: "నీ పేరు",
-    phone: "ఫోన్ నంబర్",
-    pass: "పాస్‌వర్డ్",
-    familyCode: "ఫ్యామిలీ కోడ్ - ఉంటే",
-    loginBtn: "లాగిన్ చేయండి ✅",
-    signupBtn: "సైనప్ చేయండి ✅",
-    newUser: "కొత్తవారా?",
-    oldUser: "ఖాతా ఉందా?",
-    add: "కొత్త వస్తువు చేర్చండి",
-    addBtn: "జాబితాలో చేర్చండి ✅",
-    total: "మొత్తం ఖర్చు",
-    list: "ఈరోజు జాబితా",
-    shareBtn: "షేర్ చేయండి",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  ta: {
-    app: "SpesaMia",
-    sub: "வீட்டு பட்டியல்",
-    welcomeBack: "மீண்டும் வருக",
-    signupTitle: "புதிய கணக்கு உருவாக்கு",
-    name: "உன் பெயர்",
-    phone: "தொலைபேசி எண்",
-    pass: "கடவுச்சொல்",
-    familyCode: "குடும்ப குறியீடு - இருந்தால்",
-    loginBtn: "உள்நுழை ✅",
-    signupBtn: "பதிவு செய் ✅",
-    newUser: "புதியவரா?",
-    oldUser: "ஏற்கனவே கணக்கு உள்ளதா?",
-    add: "புதிய பொருள் சேர்",
-    addBtn: "பட்டியலில் சேர் ✅",
-    total: "மொத்த செலவு",
-    list: "இன்றைய பட்டியல்",
-    shareBtn: "பகிர்",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  gu: {
-    app: "SpesaMia",
-    sub: "ઘરની યાદી",
-    welcomeBack: "પાછા આવો",
-    signupTitle: "નવું એકાઉન્ટ બનાવો",
-    name: "તમારું નામ",
-    phone: "ફોન નંબર",
-    pass: "પાસવર્ડ",
-    familyCode: "ફેમિલી કોડ - હોય તો",
-    loginBtn: "લોગિન કરો ✅",
-    signupBtn: "સાઇનઅપ કરો ✅",
-    newUser: "નવા છો?",
-    oldUser: "પહેલેથી એકાઉન્ટ છે?",
-    add: "નવો સામાન ઉમેરો",
-    addBtn: "યાદીમાં ઉમેરો ✅",
-    total: "કુલ ખર્ચ",
-    list: "આજની યાદી",
-    shareBtn: "શેર કરો",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  kn: {
-    app: "SpesaMia",
-    sub: "ಮನೆಯ ಪಟ್ಟಿ",
-    welcomeBack: "ಮರಳಿ ಬನ್ನಿ",
-    signupTitle: "ಹೊಸ ಖಾತೆ ರಚಿಸಿ",
-    name: "ನಿನ್ನ ಹೆಸರು",
-    phone: "ಫೋನ್ ಸಂಖ್ಯೆ",
-    pass: "ಪಾಸ್‌ವರ್ಡ್",
-    familyCode: "ಕುಟುಂಬ ಕೋಡ್ - ಇದ್ದರೆ",
-    loginBtn: "ಲಾಗಿನ್ ಮಾಡಿ ✅",
-    signupBtn: "ಸೈನ್‌ಅಪ್ ಮಾಡಿ ✅",
-    newUser: "ಹೊಸಬರೇ?",
-    oldUser: "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?",
-    add: "ಹೊಸ ಸಾಮಾನು ಸೇರಿಸಿ",
-    addBtn: "ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ ✅",
-    total: "ಒಟ್ಟು ಖರ್ಚು",
-    list: "ಇಂದಿನ ಪಟ್ಟಿ",
-    shareBtn: "ಹಂಚಿಕೊಳ್ಳಿ",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  ml: {
-    app: "SpesaMia",
-    sub: "വീട്ടിലെ ലിസ്റ്റ്",
-    welcomeBack: "തിരികെ വന്നു",
-    signupTitle: "പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക",
-    name: "നിന്റെ പേര്",
-    phone: "ഫോൺ നമ്പർ",
-    pass: "പാസ്‌വേഡ്",
-    familyCode: "ഫാമിലി കോഡ് - ഉണ്ടെങ്കിൽ",
-    loginBtn: "ലോഗിൻ ചെയ്യുക ✅",
-    signupBtn: "സൈൻഅപ്പ് ചെയ്യുക ✅",
-    newUser: "പുതിയതാണോ?",
-    oldUser: "അക്കൗണ്ട് ഉണ്ടോ?",
-    add: "പുതിയ സാധനം ചേർക്കുക",
-    addBtn: "ലിസ്റ്റിൽ ചേർക്കുക ✅",
-    total: "ആകെ ചെലവ്",
-    list: "ഇന്നത്തെ ലിസ്റ്റ്",
-    shareBtn: "ഷെയർ ചെയ്യുക",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  pa: {
-    app: "SpesaMia",
-    sub: "ਘਰ ਦੀ ਸੂਚੀ",
-    welcomeBack: "ਵਾਪਸ ਆਓ",
-    signupTitle: "ਨਵਾਂ ਅਕਾਊਂਟ ਬਣਾਓ",
-    name: "ਤੁਹਾਡਾ ਨਾਂ",
-    phone: "ਫੋਨ ਨੰਬਰ",
-    pass: "ਪਾਸਵਰਡ",
-    familyCode: "ਫੈਮਿਲੀ ਕੋਡ - ਜੇ ਹੈ ਤਾਂ",
-    loginBtn: "ਲਾਗਿਨ ਕਰੋ ✅",
-    signupBtn: "ਸਾਈਨਅੱਪ ਕਰੋ ✅",
-    newUser: "ਨਵੇਂ ਹੋ?",
-    oldUser: "ਪਹਿਲਾਂ ਤੋਂ ਅਕਾਊਂਟ ਹੈ?",
-    add: "ਨਵਾਂ ਸਮਾਨ ਸ਼ਾਮਲ ਕਰੋ",
-    addBtn: "ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ ✅",
-    total: "ਕੁੱਲ ਖਰਚਾ",
-    list: "ਅੱਜ ਦੀ ਸੂਚੀ",
-    shareBtn: "ਸ਼ੇਅਰ ਕਰੋ",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  ur: {
-    app: "SpesaMia",
-    sub: "گھر کی فہرست",
-    welcomeBack: "واپس آؤ",
-    signupTitle: "نیا اکاؤنٹ بناؤ",
-    name: "تمہارا نام",
-    phone: "فون نمبر",
-    pass: "پاس ورڈ",
-    familyCode: "فیملی کوڈ - اگر ہے تو",
-    loginBtn: "لاگن کرو ✅",
-    signupBtn: "سائن اپ کرو ✅",
-    newUser: "نئے ہو؟",
-    oldUser: "پہلے سے اکاؤنٹ ہے؟",
-    add: "نیا سامان شامل کرو",
-    addBtn: "فہرست میں شامل کرو ✅",
-    total: "کل خرچہ",
-    list: "آج کی فہرست",
-    shareBtn: "شیئر کرو",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  or: {
-    app: "SpesaMia",
-    sub: "ଘର ତାଲିକା",
-    welcomeBack: "ଫେରି ଆସନ୍ତୁ",
-    signupTitle: "ନୂଆ ଆକାଉଣ୍ଟ ବନାନ୍ତୁ",
-    name: "ତୁମ ନାମ",
-    phone: "ଫୋନ୍ ନମ୍ବର",
-    pass: "ପାସୱାର୍ଡ",
-    familyCode: "ଫ୍ୟାମିଲି କୋଡ୍ - ଥିଲେ",
-    loginBtn: "ଲଗଇନ୍ କର ✅",
-    signupBtn: "ସାଇନଅପ୍ କର ✅",
-    newUser: "ନୂଆ?",
-    oldUser: "ଆଗରୁ ଆକାଉଣ୍ଟ ଅଛି?",
-    add: "ନୂଆ ଜିନିଷ ଯୋଡନ୍ତୁ",
-    addBtn: "ତାଲିକାରେ ଯୋଡନ୍ତୁ ✅",
-    total: "ମୋଟ ଖର୍ଚ୍ଚ",
-    list: "ଆଜିର ତାଲିକା",
-    shareBtn: "ସେୟାର କର",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  as: {
-    app: "SpesaMia",
-    sub: "ঘৰৰ তালিকা",
-    welcomeBack: "উভতি আহক",
-    signupTitle: "নতুন একাউণ্ট বনাওক",
-    name: "তোমাৰ নাম",
-    phone: "ফোন নম্বৰ",
-    pass: "পাছৱৰ্ড",
-    familyCode: "ফেমিলি ক’ড - থাকিলে",
-    loginBtn: "লগইন কৰক ✅",
-    signupBtn: "চাইনআপ কৰক ✅",
-    newUser: "নতুন?",
-    oldUser: "আগৰে একাউণ্ট আছে?",
-    add: "নতুন বস্তু যোগ কৰক",
-    addBtn: "তালিকাত যোগ কৰক ✅",
-    total: "মুঠ খৰচ",
-    list: "আজিৰ তালিকা",
-    shareBtn: "শ্বেয়াৰ কৰক",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  ne: {
-    app: "SpesaMia",
-    sub: "घरको सूची",
-    welcomeBack: "फेरि आउनुहोस्",
-    signupTitle: "नयाँ खाता बनाउनुहोस्",
-    name: "तिम्रो नाम",
-    phone: "फोन नम्बर",
-    pass: "पासवर्ड",
-    familyCode: "फ्यामिली कोड - भएमा",
-    loginBtn: "लगइन गर्नुहोस् ✅",
-    signupBtn: "साइनअप गर्नुहोस् ✅",
-    newUser: "नयाँ हो?",
-    oldUser: "पहिले नै खाता छ?",
-    add: "नयाँ सामान थप्नुहोस्",
-    addBtn: "सूचीमा थप्नुहोस् ✅",
-    total: "कुल खर्च",
-    list: "आजको सूची",
-    shareBtn: "सेयर गर्नुहोस्",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  sa: {
-    app: "SpesaMia",
-    sub: "गृहसूची",
-    welcomeBack: "पुनः आगच्छतु",
-    signupTitle: "नूतनं खातं रचयतु",
-    name: "तव नाम",
-    phone: "दूरवाणी संख्या",
-    pass: "गुप्तशब्दः",
-    familyCode: "कुटुम्ब सङ्केतः - यदि अस्ति",
-    loginBtn: "प्रविश ✅",
-    signupBtn: "पञ्जीकरणं कुरु ✅",
-    newUser: "नूतनः?",
-    oldUser: "पूर्वं खातम् अस्ति?",
-    add: "नूतनं वस्तु योजयतु",
-    addBtn: "सूच्यां योजयतु ✅",
-    total: "कुल व्ययः",
-    list: "अद्य सूची",
-    shareBtn: "प्रेषयतु",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  ks: {
-    app: "SpesaMia",
-    sub: "گھرٕچ لسٹ",
-    welcomeBack: "واپس یِو",
-    signupTitle: "نٔو اکاؤنٹ بنٲو",
-    name: "تُہُنٛد ناو",
-    phone: "فون نمبر",
-    pass: "پاس ورڈ",
-    familyCode: "فیملی کوڈ - اگر چھُ",
-    loginBtn: "لاگن کٔرِو ✅",
-    signupBtn: "سائن اپ کٔرِو ✅",
-    newUser: "نٔوے چھیو؟",
-    oldUser: "پٔہلے اکاؤنٹ چھُ؟",
-    add: "نٔو سامان شٲمِل کٔرِو",
-    addBtn: "لسٹَس مَنٛز شٲمِل کٔرِو ✅",
-    total: "کُل خرچہ",
-    list: "آجٕچ لسٹ",
-    shareBtn: "شیئر کٔرِو",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  sd: {
-    app: "SpesaMia",
-    sub: "گھر جي لسٽ",
-    welcomeBack: "واپس اچو",
-    signupTitle: "نئون اڪائونٽ ٺاهيو",
-    name: "توهانجو نالو",
-    phone: "فون نمبر",
-    pass: "پاسورڊ",
-    familyCode: "فيملِي ڪوڊ - جيڪڏهن آهي",
-    loginBtn: "لاگ اِن ڪيو ✅",
-    signupBtn: "سائن اپ ڪيو ✅",
-    newUser: "نوان آھيو؟",
-    oldUser: "اڳ ۾ ئي اڪائونٽ آھي؟",
-    add: "نئون سامان شامل ڪيو",
-    addBtn: "لسٽ ۾ شامل ڪيو ✅",
-    total: "ڪل خرچ",
-    list: "اڄ جي لسٽ",
-    shareBtn: "شيئر ڪيو",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  kok: {
-    app: "SpesaMia",
-    sub: "घराची वळेरी",
-    welcomeBack: "परत ये",
-    signupTitle: "नवें खातें तयार कर",
-    name: "तुजें नांव",
-    phone: "फोन नंबर",
-    pass: "पासवर्ड",
-    familyCode: "फॅमिली कोड - आसल्यार",
-    loginBtn: "लॉगिन कर ✅",
-    signupBtn: "साइनअप कर ✅",
-    newUser: "नवें आसाय?",
-    oldUser: "पयलींच खातें आसा?",
-    add: "नवें सामान घाल",
-    addBtn: "वळेरेंत घाल ✅",
-    total: "एकूण खर्च",
-    list: "आयची वळेरी",
-    shareBtn: "शेअर कर",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  mai: {
-    app: "SpesaMia",
-    sub: "घर के सूची",
-    welcomeBack: "फेर आबू",
-    signupTitle: "नया खाता बनाबू",
-    name: "तोहर नाम",
-    phone: "फोन नम्बर",
-    pass: "पासवर्ड",
-    familyCode: "परिवार कोड - यदि अछि",
-    loginBtn: "लॉगिन करू ✅",
-    signupBtn: "साइनअप करू ✅",
-    newUser: "नया छी?",
-    oldUser: "पहिने से खाता अछि?",
-    add: "नया सामान जोडू",
-    addBtn: "सूची मे जोडू ✅",
-    total: "कुल खर्च",
-    list: "आज के सूची",
-    shareBtn: "शेयर करू",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  mni: {
-    app: "SpesaMia",
-    sub: "য়ুমগী লিস্ট",
-    welcomeBack: "অমুক হন্না লাকউ",
-    signupTitle: "অনৌবা একাউন্ট শেম্মু",
-    name: "নহাক্কী মমিং",
-    phone: "ফোন নম্বর",
-    pass: "পাসৱার্ড",
-    familyCode: "ফেমিলি কোড - লৈরবদি",
-    loginBtn: "লগইন তৌ ✅",
-    signupBtn: "সাইনঅপ তৌ ✅",
-    newUser: "অনৌবা?",
-    oldUser: "মমাংদা একাউন্ট লৈ?",
-    add: "অনৌবা পোৎ চিন্নবা",
-    addBtn: "লিস্টতা চিন্নবা ✅",
-    total: "অপুনবা খরচ",
-    list: "ঙসিগী লিস্ট",
-    shareBtn: "শেয়ার তৌ",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  sat: {
-    app: "SpesaMia",
-    sub: "ᱚᱲᱟᱜ ᱨᱮᱱᱟᱜ ᱛᱟᱹᱞᱠᱟᱹ",
-    welcomeBack: "ᱨᱩᱣᱟᱹᱲ ᱦᱮᱡ ᱢᱮ",
-    signupTitle: "ᱱᱟᱶᱟ ᱮᱠᱟᱣᱩᱱᱴ ᱵᱮᱱᱟᱣ ᱢᱮ",
-    name: "ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ",
-    phone: "ᱯᱷᱚᱱ ᱱᱚᱢᱵᱚᱨ",
-    pass: "ᱯᱟᱥᱣᱟᱨᱰ",
-    familyCode: "ᱜᱷᱟᱨᱚᱸᱡᱽ ᱠᱚᱰ - ᱢᱮᱱᱟᱜ ᱠᱷᱟᱱ",
-    loginBtn: "ᱞᱚᱜᱤᱱ ᱢᱮ ✅",
-    signupBtn: "ᱥᱟᱭᱤᱱᱚᱯ ᱢᱮ ✅",
-    newUser: "ᱱᱟᱶᱟ ᱠᱟᱱᱟᱢ?",
-    oldUser: "ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱮᱠᱟᱣᱩᱱᱴ ᱢᱮᱱᱟᱜᱼᱟ?",
-    add: "ᱱᱟᱶᱟ ᱡᱤᱱᱤᱥ ᱥᱮᱞᱮᱫ ᱢᱮ",
-    addBtn: "ᱛᱟᱹᱞᱠᱟᱹᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ✅",
-    total: "ᱜᱩᱴ ᱠᱷᱚᱨᱪᱟ",
-    list: "ᱛᱮᱦᱮᱧᱟᱜ ᱛᱟᱹᱞᱠᱟᱹ",
-    shareBtn: "ᱦᱟᱹᱴᱤᱧ ᱢᱮ",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  doi: {
-    app: "SpesaMia",
-    sub: "घरै दी सूची",
-    welcomeBack: "वापस आओ",
-    signupTitle: "नवां खाता बनाओ",
-    name: "तुंदा नां",
-    phone: "फोन नंबर",
-    pass: "पासवर्ड",
-    familyCode: "परिवार कोड - जे होवे तां",
-    loginBtn: "लॉगिन करो ✅",
-    signupBtn: "साइनअप करो ✅",
-    newUser: "नवें ओ?",
-    oldUser: "पैलें थमां खाता ऐ?",
-    add: "नवां सामान पाओ",
-    addBtn: "सूची च पाओ ✅",
-    total: "कुल खर्चा",
-    list: "अज्ज दी सूची",
-    shareBtn: "शेयर करो",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
-  },
-  bo: {
-    app: "SpesaMia",
-    sub: "नखरनि फारिलाइ",
-    welcomeBack: "फिन फैय",
-    signupTitle: "गोदान अकाउन्ट दानाय",
-    name: "नोंनि मुँ",
-    phone: "फोन नम्बर",
-    pass: "पासवार्ड",
-    familyCode: "नखर कोड - दंङा ब्ला",
-    loginBtn: "लोगिन खालाम ✅",
-    signupBtn: "साइनअप खालाम ✅",
-    newUser: "गोदान?",
-    oldUser: "सिगाङावनो अकाउन्ट दंङा?",
-    add: "गोदान बेसाद दानाय",
-    addBtn: "फारिलाइआव दानाय ✅",
-    total: "गासै खरसा",
-    list: "दिनैनि फारिलाइ",
-    shareBtn: "शेयर खालाम",
-    itemPlaceholder: "e.g. Milk, Gas Cylinder...",
-    pricePlaceholder: "💰 Enter price yourself - e.g. 1100",
-    boughtLabel: "📅 When did you buy?",
-    searchPlaceholder: "🔍 Search contact...",
-    manualTitle: "➕ Add Number Manually",
-    manualNote: "No contact will be taken automatically.",
-    manualName: "Name - e.g. Mummy",
-    manualPhone: "10 digit Mobile Number",
-    manualBtn: "✅ Add to Family",
-    manualEmpty: "No one yet. Add manually from below 👇",
   },
 };
 
@@ -1177,7 +208,7 @@ function App() {
   const [lang, setLang] = useState(
     () => localStorage.getItem("spesamia-lang") || "hi",
   );
-  const t = { ...LANG_TEXT["en"], ...LANG_TEXT[lang] };
+  const t = LANG_TEXT[lang] || LANG_TEXT["hi"];
   const [showLang, setShowLang] = useState(false);
   const [user, setUser] = useState(() => {
     try {
@@ -1190,7 +221,7 @@ function App() {
   const [loginName, setLoginName] = useState("");
   const [loginPhone, setLoginPhone] = useState("");
   const [loginPass, setLoginPass] = useState("");
-  const [familyCode, setFamilyCode] = useState("");
+  // Family Code HATA DIYA - ab nahi mangega
   const today = new Date().toISOString().split("T")[0];
   const [items, setItems] = useState(() => {
     try {
@@ -1244,36 +275,6 @@ function App() {
   const [searchContact, setSearchContact] = useState("");
   const [showShare, setShowShare] = useState(false);
   const [shareImage, setShareImage] = useState(null);
-  const [newContactName, setNewContactName] = useState("");
-  const [newContactPhone, setNewContactPhone] = useState("");
-
-  // State badla to usi state ka pehla city select karo
-  const handleStateChange = (newState) => {
-    setState(newState);
-    const cities = STATES_CITIES[newState] || [];
-    if (cities.length > 0) setDistrict(cities[0]);
-  };
-
-  const addManualContact = () => {
-    if (!newContactName.trim()) return alert("Naam to likho!");
-    if (!newContactPhone.trim() || newContactPhone.length < 10)
-      return alert("Sahi 10 digit ka number likho!");
-    const already = familyMembers.find(
-      (m) => m.phone === newContactPhone.trim(),
-    );
-    if (already) return alert("Ye number pehle se add hai!");
-    setFamilyMembers([
-      ...familyMembers,
-      {
-        name: newContactName.trim(),
-        phone: newContactPhone.trim(),
-        emoji: "👤",
-      },
-    ]);
-    setNewContactName("");
-    setNewContactPhone("");
-    alert(`${newContactName} add ho gaya! ✅`);
-  };
 
   useEffect(() => {
     localStorage.setItem("spesamia-items", JSON.stringify(items));
@@ -1298,10 +299,13 @@ function App() {
 
   const handleAuth = () => {
     if (!loginName.trim() || !loginPhone.trim() || !loginPass.trim())
-      return alert(t.name + " / " + t.phone + " / " + t.pass);
-    const code = isSignup
-      ? "FAMILY-" + Math.floor(1000 + Math.random() * 9000)
-      : familyCode || "FAMILY-1234";
+      return alert(
+        lang === "hi"
+          ? "नाम, फोन और पासवर्ड तीनों लिखो!"
+          : "Naam, Phone aur Password teeno likho!",
+      );
+    // Family Code ab auto banega, user se nahi mangega
+    const code = "FAMILY-" + Math.floor(1000 + Math.random() * 9000);
     setUser({ name: loginName, phone: loginPhone, familyCode: code });
     alert(
       isSignup
@@ -1309,10 +313,12 @@ function App() {
         : `Welcome back ${loginName}!`,
     );
   };
+
   const handleLogout = () => {
     setUser(null);
     alert("Logout ho gaya. List save rahegi.");
   };
+
   const addItem = () => {
     if (!name.trim()) return alert("Samaan ka naam to likho!");
     let finalPrice = Number(manualPrice) || 0;
@@ -1343,6 +349,7 @@ function App() {
     setManualPrice("");
     setBuyDate(today);
   };
+
   const makeShareImage = () => {
     const canvas = document.createElement("canvas");
     canvas.width = 500;
@@ -1427,6 +434,7 @@ function App() {
           >
             {isSignup ? t.signupTitle : t.welcomeBack}
           </p>
+
           <label style={{ fontWeight: "bold", fontSize: "14px" }}>
             👤 {t.name}
           </label>
@@ -1434,12 +442,18 @@ function App() {
             value={loginName}
             onChange={(e) =>
               setLoginName(
-                lang === "hi" || lang === "mr" || lang === "ne" || lang === "sa"
+                lang === "hi" || lang === "mr"
                   ? romanToHindi(e.target.value)
                   : e.target.value,
               )
             }
-            placeholder={t.name}
+            placeholder={
+              lang === "hi"
+                ? "जैसे: kadambi लिखो -> कदम्बी बन जाएगा"
+                : lang === "mr"
+                  ? "जसे: kadambi लिहा"
+                  : "Jaise: Kadambi"
+            }
             autoComplete="off"
             style={{
               width: "100%",
@@ -1452,13 +466,14 @@ function App() {
               fontSize: "17px",
             }}
           />
+
           <label style={{ fontWeight: "bold", fontSize: "14px" }}>
             📱 {t.phone}
           </label>
           <input
             value={loginPhone}
             onChange={(e) => setLoginPhone(e.target.value)}
-            placeholder={t.phone}
+            placeholder={lang === "hi" ? "10 नंबर" : "10 number"}
             autoComplete="off"
             style={{
               width: "100%",
@@ -1469,6 +484,7 @@ function App() {
               boxSizing: "border-box",
             }}
           />
+
           <label style={{ fontWeight: "bold", fontSize: "14px" }}>
             🔒 {t.pass}
           </label>
@@ -1476,7 +492,7 @@ function App() {
             type="password"
             value={loginPass}
             onChange={(e) => setLoginPass(e.target.value)}
-            placeholder={t.pass}
+            placeholder={lang === "hi" ? "कुछ भी रखो" : "Kuch bhi rakho"}
             autoComplete="new-password"
             style={{
               width: "100%",
@@ -1487,27 +503,9 @@ function App() {
               boxSizing: "border-box",
             }}
           />
-          {!isSignup && (
-            <>
-              <label style={{ fontWeight: "bold", fontSize: "14px" }}>
-                👨‍👩‍👧 {t.familyCode}
-              </label>
-              <input
-                value={familyCode}
-                onChange={(e) => setFamilyCode(e.target.value)}
-                placeholder="FAMILY-1234"
-                autoComplete="off"
-                style={{
-                  width: "100%",
-                  padding: "12px",
-                  borderRadius: "10px",
-                  border: "1px solid #ddd",
-                  margin: "5px 0 12px",
-                  boxSizing: "border-box",
-                }}
-              />
-            </>
-          )}
+
+          {/* Family Code wala box HATA DIYA */}
+
           <button
             onClick={handleAuth}
             style={{
@@ -1551,7 +549,12 @@ function App() {
               fontWeight: "bold",
             }}
           >
-            🌐 Language / भाषा - 22 भाषा
+            🌐{" "}
+            {lang === "hi"
+              ? "भाषा बदलो - 22 भाषा"
+              : lang === "mr"
+                ? "भाषा बदला - 22 भाषा"
+                : "Language Badlo - 22 Bhasha"}
           </button>
           <p
             style={{
@@ -1561,7 +564,10 @@ function App() {
               marginTop: "10px",
             }}
           >
-            💾 Saved
+            💾{" "}
+            {lang === "hi"
+              ? "सब कुछ फोन में सेव रहेगा"
+              : "Sab kuch phone me save rahega"}
           </p>
         </div>
         {showLang && (
@@ -1626,10 +632,9 @@ function App() {
     );
   }
 
-  const filteredContacts = familyMembers.filter((c) =>
+  const filteredContacts = CONTACTS.filter((c) =>
     c.name.toLowerCase().includes(searchContact.toLowerCase()),
   );
-  const currentCities = STATES_CITIES[state] || [];
 
   return (
     <div
@@ -1668,7 +673,6 @@ function App() {
         </p>
       </div>
 
-      {/* STATE + CITY - PURA INDIA 28 STATE + 8 UT */}
       <div
         style={{
           background: "white",
@@ -1681,7 +685,7 @@ function App() {
       >
         <select
           value={state}
-          onChange={(e) => handleStateChange(e.target.value)}
+          onChange={(e) => setState(e.target.value)}
           style={{
             flex: 1,
             padding: "10px",
@@ -1689,11 +693,12 @@ function App() {
             border: "1px solid #ddd",
           }}
         >
-          {STATE_LIST.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
+          <option>Maharashtra</option>
+          <option>Uttar Pradesh</option>
+          <option>Delhi</option>
+          <option>Bihar</option>
+          <option>West Bengal</option>
+          <option>Tamil Nadu</option>
         </select>
         <select
           value={district}
@@ -1705,24 +710,12 @@ function App() {
             border: "1px solid #ddd",
           }}
         >
-          {currentCities.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
+          <option>Chandrapur</option>
+          <option>Nagpur</option>
+          <option>Pune</option>
+          <option>Mumbai</option>
         </select>
       </div>
-      <p
-        style={{
-          textAlign: "center",
-          fontSize: "12px",
-          color: "#888",
-          margin: "-5px 0 10px",
-        }}
-      >
-        🇮🇳 28 States + 8 UT - Total {STATE_LIST.length} | Cities:{" "}
-        {currentCities.length} in {state}
-      </p>
 
       <div
         style={{
@@ -1755,6 +748,7 @@ function App() {
           </button>
         ))}
       </div>
+
       {mode === "Family Group 👨‍👩‍👧" && (
         <div
           style={{
@@ -1766,7 +760,9 @@ function App() {
         >
           <b>👨‍👩‍👧 Family Members ({familyMembers.length})</b>
           {familyMembers.length === 0 ? (
-            <p style={{ color: "#666", fontSize: "14px" }}>{t.manualEmpty}</p>
+            <p style={{ color: "#666", fontSize: "14px" }}>
+              Abhi koi nahi hai. Neeche se Contact se add karo 👇
+            </p>
           ) : (
             familyMembers.map((mem, i) => (
               <div
@@ -1778,7 +774,7 @@ function App() {
                 }}
               >
                 <span>
-                  {mem.emoji} {mem.name} - {mem.phone}
+                  {mem.emoji} {mem.name}
                 </span>
                 <button
                   onClick={() =>
@@ -1816,6 +812,7 @@ function App() {
           </button>
         </div>
       )}
+
       <div
         style={{
           background: "white",
@@ -1828,7 +825,7 @@ function App() {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder={t.itemPlaceholder}
+          placeholder="Jaise: Doodh, Gas Cylinder..."
           style={{
             width: "100%",
             padding: "12px",
@@ -1853,6 +850,7 @@ function App() {
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
             style={{
+              flex: 1,
               padding: "10px",
               borderRadius: "10px",
               border: "1px solid #ddd",
@@ -1886,7 +884,7 @@ function App() {
           value={manualPrice}
           onChange={(e) => setManualPrice(e.target.value)}
           type="number"
-          placeholder={t.pricePlaceholder}
+          placeholder="💰 Price khud likho - Jaise 1100"
           style={{
             width: "100%",
             padding: "12px",
@@ -1905,7 +903,7 @@ function App() {
             fontSize: "14px",
           }}
         >
-          {t.boughtLabel}
+          📅 Kab Kharida?
         </label>
         <input
           type="date"
@@ -1937,6 +935,7 @@ function App() {
           {t.addBtn}
         </button>
       </div>
+
       <div
         style={{
           background: "#16a34a",
@@ -1959,6 +958,7 @@ function App() {
         </div>
         <div style={{ fontSize: "30px" }}>🧮</div>
       </div>
+
       <div style={{ padding: "0 15px" }}>
         <h3>
           🛒 {t.list} - {district}
@@ -2035,6 +1035,7 @@ function App() {
           </div>
         ))}
       </div>
+
       {showAddContact && (
         <div
           style={{
@@ -2075,76 +1076,10 @@ function App() {
                 ❌
               </button>
             </div>
-            <div
-              style={{
-                background: "#fff7ed",
-                padding: "12px",
-                borderRadius: "12px",
-                margin: "12px 0",
-                border: "1px solid #fed7aa",
-              }}
-            >
-              <b>{t.manualTitle}</b>
-              <p
-                style={{
-                  fontSize: "12px",
-                  color: "#666",
-                  margin: "5px 0 10px",
-                }}
-              >
-                {t.manualNote}
-              </p>
-              <input
-                value={newContactName}
-                onChange={(e) => setNewContactName(e.target.value)}
-                placeholder={t.manualName}
-                style={{
-                  width: "100%",
-                  padding: "11px",
-                  borderRadius: "10px",
-                  border: "1px solid #ddd",
-                  marginBottom: "8px",
-                  boxSizing: "border-box",
-                }}
-              />
-              <input
-                value={newContactPhone}
-                onChange={(e) =>
-                  setNewContactPhone(
-                    e.target.value.replace(/[^0-9]/g, "").slice(0, 10),
-                  )
-                }
-                placeholder={t.manualPhone}
-                type="tel"
-                style={{
-                  width: "100%",
-                  padding: "11px",
-                  borderRadius: "10px",
-                  border: "1px solid #ddd",
-                  marginBottom: "8px",
-                  boxSizing: "border-box",
-                }}
-              />
-              <button
-                onClick={addManualContact}
-                style={{
-                  width: "100%",
-                  background: "#16a34a",
-                  color: "white",
-                  border: "none",
-                  padding: "11px",
-                  borderRadius: "10px",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                }}
-              >
-                {t.manualBtn}
-              </button>
-            </div>
             <input
               value={searchContact}
               onChange={(e) => setSearchContact(e.target.value)}
-              placeholder={t.searchPlaceholder}
+              placeholder="🔍 Contact dhoondo..."
               style={{
                 width: "100%",
                 padding: "12px",
@@ -2154,14 +1089,9 @@ function App() {
                 boxSizing: "border-box",
               }}
             />
-            {filteredContacts.length === 0 ? (
-              <p
-                style={{ textAlign: "center", color: "#888", fontSize: "13px" }}
-              >
-                {t.manualEmpty}
-              </p>
-            ) : (
-              filteredContacts.map((c) => (
+            {filteredContacts.map((c) => {
+              const already = familyMembers.find((m) => m.phone === c.phone);
+              return (
                 <div
                   key={c.phone}
                   style={{
@@ -2180,15 +1110,32 @@ function App() {
                       {c.phone}
                     </span>
                   </div>
-                  <span style={{ color: "green", fontWeight: "bold" }}>
-                    ✅ Added
-                  </span>
+                  {already ? (
+                    <span style={{ color: "green", fontWeight: "bold" }}>
+                      ✅ Added
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => setFamilyMembers([...familyMembers, c])}
+                      style={{
+                        background: "#ea580c",
+                        color: "white",
+                        border: "none",
+                        padding: "8px 15px",
+                        borderRadius: "20px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      + Add
+                    </button>
+                  )}
                 </div>
-              ))
-            )}
+              );
+            })}
           </div>
         </div>
       )}
+
       {showShare && (
         <div
           style={{
@@ -2277,6 +1224,7 @@ function App() {
           </div>
         </div>
       )}
+
       <div style={{ textAlign: "center" }}>
         <button
           onClick={() => setShowShare(true)}
@@ -2293,6 +1241,7 @@ function App() {
           📲 {t.shareBtn} - Image / Link / Contact
         </button>
       </div>
+
       <button
         onClick={() => setShowLang(!showLang)}
         style={{
