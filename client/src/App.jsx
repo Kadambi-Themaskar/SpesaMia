@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 
-// English Typing -> Hindi Me Badlo - Automatic
 const romanToHindi = (text) => {
   if (!text) return "";
   let t = text.toLowerCase();
@@ -221,7 +220,6 @@ function App() {
   const [loginName, setLoginName] = useState("");
   const [loginPhone, setLoginPhone] = useState("");
   const [loginPass, setLoginPass] = useState("");
-  // Family Code HATA DIYA - ab nahi mangega
   const today = new Date().toISOString().split("T")[0];
   const [items, setItems] = useState(() => {
     try {
@@ -302,9 +300,10 @@ function App() {
       return alert(
         lang === "hi"
           ? "नाम, फोन और पासवर्ड तीनों लिखो!"
-          : "Naam, Phone aur Password teeno likho!",
+          : lang === "mr"
+            ? "नाव, फोन आणि पासवर्ड तिन्ही लिहा!"
+            : "Naam, Phone aur Password teeno likho!",
       );
-    // Family Code ab auto banega, user se nahi mangega
     const code = "FAMILY-" + Math.floor(1000 + Math.random() * 9000);
     setUser({ name: loginName, phone: loginPhone, familyCode: code });
     alert(
@@ -451,7 +450,7 @@ function App() {
               lang === "hi"
                 ? "जैसे: kadambi लिखो -> कदम्बी बन जाएगा"
                 : lang === "mr"
-                  ? "जसे: kadambi लिहा"
+                  ? "जसे: kadambi लिहा -> कदम्बी होईल"
                   : "Jaise: Kadambi"
             }
             autoComplete="off"
@@ -473,7 +472,13 @@ function App() {
           <input
             value={loginPhone}
             onChange={(e) => setLoginPhone(e.target.value)}
-            placeholder={lang === "hi" ? "10 नंबर" : "10 number"}
+            placeholder={
+              lang === "hi"
+                ? "10 नंबर"
+                : lang === "mr"
+                  ? "10 नंबर"
+                  : "10 number"
+            }
             autoComplete="off"
             style={{
               width: "100%",
@@ -492,7 +497,13 @@ function App() {
             type="password"
             value={loginPass}
             onChange={(e) => setLoginPass(e.target.value)}
-            placeholder={lang === "hi" ? "कुछ भी रखो" : "Kuch bhi rakho"}
+            placeholder={
+              lang === "hi"
+                ? "कुछ भी रखो"
+                : lang === "mr"
+                  ? "काही पण ठेवा"
+                  : "Kuch bhi rakho"
+            }
             autoComplete="new-password"
             style={{
               width: "100%",
@@ -503,8 +514,6 @@ function App() {
               boxSizing: "border-box",
             }}
           />
-
-          {/* Family Code wala box HATA DIYA */}
 
           <button
             onClick={handleAuth}
@@ -567,7 +576,9 @@ function App() {
             💾{" "}
             {lang === "hi"
               ? "सब कुछ फोन में सेव रहेगा"
-              : "Sab kuch phone me save rahega"}
+              : lang === "mr"
+                ? "सगळं फोन मध्ये सेव राहील"
+                : "Sab kuch phone me save rahega"}
           </p>
         </div>
         {showLang && (
